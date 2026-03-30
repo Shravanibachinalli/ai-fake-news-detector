@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Prediction History</h2>
+
+<table border="1" cellpadding="10" style="margin:auto;background:white">
+
+<tr>
+<th>ID</th>
+<th>News Text</th>
+<th>Result</th>
+<th>Confidence</th>
+<th>Date</th>
+</tr>
+
+{% for p in predictions %}
+
+<tr>
+
+<td>{{ p.id }}</td>
+
+<td>{{ p.text }}</td>
+
+<td>{{ p.result }}</td>
+
+<td>{{ p.confidence }} %</td>
+
+<td>{{ p.created_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
